@@ -1,6 +1,7 @@
 /* Textos do app em 5 idiomas. {0}, {1}… são trocados pelos valores. */
 window.I18N = {
 pt: {
+ bk_go:'Confirmar restauração', bk_err2:'Não consegui ler “{0}” ({1} bytes). Tente o jeito pelo texto: no outro aparelho toque em Copiar backup e cole aqui.', bk_conf2:'Backup com {0} empresa(s) e {1} dia(s) registrados. Dias com a mesma data serão substituídos.',
  esc_h:'Escala de trabalho', esc_p:'Define quando o sábado e o domingo ganham adicional. O dia conta pela data em que o turno começa.', esc_5x2:'5x2 · adicional só no 6º dia seguido (sábado %) e 7º em diante (domingo %)', esc_4x2:'4x2 · adicional em todo sábado e domingo, dia e noite', esc_nenhum:'Sem adicional de fim de semana', esc_from:'A partir de', esc_add:'Mudar escala', esc_tag:'+{0}% FDS',
  pay_next:'Próximo pagamento', pay_left:'faltam {0} dias', pay_today:'é hoje!', pay_ref:'Salário de {0}', pay_on:'Pagamento em {0}', th_pay:'Pago em', f_payDia:'Dia do pagamento (mês seguinte)', bk_h:'Backup completo', bk_p:'Guarda todas as empresas, todos os dias registrados, meses e ajustes num arquivo. Faça de vez em quando e guarde no iCloud, Google Drive ou e-mail.', bk_dl:'Baixar backup', bk_copy:'Copiar backup', bk_rest:'Restaurar backup', bk_conf:'Backup com {0} empresa(s) e {1} dia(s) registrados. Toque de novo em Restaurar para confirmar. Dias com a mesma data serão substituídos.', bk_ok:'✓ Backup restaurado: {0} itens.', bk_err:'Este arquivo não é um backup válido do app.', bk_copied:'Backup copiado. Cole num e-mail ou nas Notas para guardar.', bk_paste:'ou cole o texto do backup aqui',
  logo:'Logo', logo_up:'Escolher imagem do logo', logo_rm:'Usar iniciais', logo_p:'Sem imagem, o app cria um ícone com as iniciais da empresa.',
@@ -56,6 +57,7 @@ pt: {
  c_head:'Data;Dia;Turno;Início;Fim;Intervalo;Total;Normais;Extras;Noturnas;Salário diário;Observações'
 },
 en: {
+ bk_go:'Confirm restore', bk_err2:'Couldn’t read “{0}” ({1} bytes). Try the text way: on the other device tap Copy backup and paste it here.', bk_conf2:'Backup with {0} company(ies) and {1} logged day(s). Days with the same date will be replaced.',
  esc_h:'Work schedule', esc_p:'Sets when Saturday and Sunday get a premium. A day counts by the date the shift starts.', esc_5x2:'5x2 · premium only on the 6th day in a row (Saturday %) and 7th on (Sunday %)', esc_4x2:'4x2 · premium on every Saturday and Sunday, day and night', esc_nenhum:'No weekend premium', esc_from:'From', esc_add:'Change schedule', esc_tag:'+{0}% weekend',
  pay_next:'Next payday', pay_left:'{0} days to go', pay_today:'is today!', pay_ref:'Pay for {0}', pay_on:'Paid on {0}', th_pay:'Paid on', f_payDia:'Payday (following month)', bk_h:'Full backup', bk_p:'Saves every company, every logged day, month and setting in one file. Do it now and then and keep it in iCloud, Google Drive or email.', bk_dl:'Download backup', bk_copy:'Copy backup', bk_rest:'Restore backup', bk_conf:'Backup with {0} company(ies) and {1} logged day(s). Tap Restore again to confirm. Days with the same date will be replaced.', bk_ok:'✓ Backup restored: {0} items.', bk_err:'This file is not a valid backup of this app.', bk_copied:'Backup copied. Paste it into an email or Notes to keep it.', bk_paste:'or paste the backup text here',
  logo:'Logo', logo_up:'Choose logo image', logo_rm:'Use initials', logo_p:'Without an image, the app makes an icon from the company initials.',
@@ -111,6 +113,7 @@ en: {
  c_head:'Date;Day;Shift;Start;End;Break;Total;Regular;Overtime;Night;Daily pay;Notes'
 },
 vi: {
+ bk_go:'Xác nhận khôi phục', bk_err2:'Không đọc được “{0}” ({1} byte). Hãy thử cách dán văn bản: trên máy kia bấm Sao chép bản sao lưu rồi dán vào đây.', bk_conf2:'Bản sao lưu có {0} công ty và {1} ngày đã ghi. Ngày trùng sẽ bị thay thế.',
  esc_h:'Lịch làm việc', esc_p:'Quy định khi nào thứ Bảy và Chủ nhật được phụ cấp. Ngày được tính theo ngày bắt đầu ca.', esc_5x2:'5x2 · chỉ phụ cấp ngày thứ 6 liên tiếp (% thứ Bảy) và từ ngày thứ 7 (% Chủ nhật)', esc_4x2:'4x2 · phụ cấp mọi thứ Bảy và Chủ nhật, cả ngày và đêm', esc_nenhum:'Không phụ cấp cuối tuần', esc_from:'Từ ngày', esc_add:'Đổi lịch', esc_tag:'+{0}% cuối tuần',
  pay_next:'Ngày lĩnh lương tới', pay_left:'còn {0} ngày', pay_today:'là hôm nay!', pay_ref:'Lương tháng {0}', pay_on:'Trả ngày {0}', th_pay:'Ngày trả', f_payDia:'Ngày trả lương (tháng sau)', bk_h:'Sao lưu toàn bộ', bk_p:'Lưu tất cả công ty, ngày đã ghi, tháng và cài đặt vào một tệp. Thỉnh thoảng hãy sao lưu và cất vào iCloud, Google Drive hoặc email.', bk_dl:'Tải bản sao lưu', bk_copy:'Sao chép bản sao lưu', bk_rest:'Khôi phục', bk_conf:'Bản sao lưu có {0} công ty và {1} ngày đã ghi. Bấm Khôi phục lần nữa để xác nhận. Ngày trùng sẽ bị thay thế.', bk_ok:'✓ Đã khôi phục: {0} mục.', bk_err:'Tệp này không phải bản sao lưu hợp lệ.', bk_copied:'Đã sao chép. Dán vào email hoặc Ghi chú để lưu.', bk_paste:'hoặc dán nội dung sao lưu vào đây',
  logo:'Logo', logo_up:'Chọn ảnh logo', logo_rm:'Dùng chữ viết tắt', logo_p:'Nếu không có ảnh, ứng dụng tạo biểu tượng từ chữ cái đầu của tên công ty.',
@@ -166,6 +169,7 @@ vi: {
  c_head:'Ngày;Thứ;Ca;Bắt đầu;Kết thúc;Nghỉ;Tổng;Giờ thường;Tăng ca;Đêm;Lương ngày;Ghi chú'
 },
 ja: {
+ bk_go:'復元を実行', bk_err2:'「{0}」({1}バイト)を読み込めませんでした。テキストで試してください:もう一方の端末で「バックアップをコピー」を押し、ここに貼り付けます。', bk_conf2:'会社{0}社・記録{1}日分のバックアップです。同じ日付の記録は置き換わります。',
  esc_h:'勤務シフト', esc_p:'土日に割増がつく条件を設定します。日付はシフト開始日で判定します。', esc_5x2:'5勤2休 · 連続6日目(土曜の%)と7日目以降(日曜の%)のみ割増', esc_4x2:'4勤2休 · 土日はすべて割増(日勤・夜勤とも)', esc_nenhum:'土日の割増なし', esc_from:'適用開始', esc_add:'シフトを変更', esc_tag:'休日割増 +{0}%',
  pay_next:'次の給料日', pay_left:'あと{0}日', pay_today:'今日です!', pay_ref:'{0}分の給与', pay_on:'支給日 {0}', th_pay:'支給日', f_payDia:'給料日(翌月)', bk_h:'全データのバックアップ', bk_p:'すべての会社・勤務記録・月・設定を1つのファイルに保存します。ときどき保存して、iCloud・Googleドライブ・メールなどに保管してください。', bk_dl:'バックアップをダウンロード', bk_copy:'バックアップをコピー', bk_rest:'バックアップから復元', bk_conf:'会社{0}社・記録{1}日分のバックアップです。もう一度「復元」を押すと実行します。同じ日付の記録は置き換わります。', bk_ok:'✓ 復元しました:{0}件', bk_err:'このアプリの正しいバックアップではありません。', bk_copied:'コピーしました。メールやメモに貼り付けて保管してください。', bk_paste:'またはバックアップの文字をここに貼り付け',
  logo:'ロゴ', logo_up:'ロゴ画像を選ぶ', logo_rm:'頭文字を使う', logo_p:'画像がない場合は、会社名の頭文字でアイコンを作ります。',
@@ -221,6 +225,7 @@ ja: {
  c_head:'日付;曜日;勤務;開始;終了;休憩;合計;基本;残業;深夜;日給;メモ'
 },
 zh: {
+ bk_go:'确认恢复', bk_err2:'无法读取“{0}”({1}字节)。请改用文本方式:在另一台设备上按“复制备份”,然后粘贴到这里。', bk_conf2:'备份包含{0}家公司、{1}天记录。相同日期的记录将被替换。',
  esc_h:'排班制度', esc_p:'设置周六、周日何时有加成。按班次开始的日期计算。', esc_5x2:'做五休二 · 仅连续第6天(周六%)和第7天起(周日%)有加成', esc_4x2:'做四休二 · 所有周六周日都有加成(白班夜班)', esc_nenhum:'周末无加成', esc_from:'开始日期', esc_add:'更改排班', esc_tag:'周末 +{0}%',
  pay_next:'下次发薪', pay_left:'还有{0}天', pay_today:'就是今天!', pay_ref:'{0}的工资', pay_on:'发薪日 {0}', th_pay:'发薪日', f_payDia:'发薪日(次月)', bk_h:'完整备份', bk_p:'把所有公司、所有记录的日子、月份和设置存成一个文件。请不时备份,并保存到iCloud、Google云端硬盘或邮件中。', bk_dl:'下载备份', bk_copy:'复制备份', bk_rest:'恢复备份', bk_conf:'备份包含{0}家公司、{1}天记录。再按一次“恢复”确认。相同日期的记录将被替换。', bk_ok:'✓ 已恢复:{0}项。', bk_err:'此文件不是本应用的有效备份。', bk_copied:'已复制。请粘贴到邮件或备忘录中保存。', bk_paste:'或在此粘贴备份文本',
  logo:'标志', logo_up:'选择标志图片', logo_rm:'使用首字母', logo_p:'没有图片时,应用会用公司名称的首字母生成图标。',

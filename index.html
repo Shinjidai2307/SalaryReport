@@ -81,7 +81,12 @@ nav a[aria-current]{color:var(--cy);background:rgba(46,230,255,.1);box-shadow:in
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .seg button,.chip{min-height:42px;font-size:14px;font-weight:600;font-family:var(--disp);letter-spacing:.03em}
 .seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--cy);color:#03121c;border-color:var(--cy);box-shadow:0 0 18px -4px var(--cy)}
-.tm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.8fr);gap:8px}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.2em;gap:8px;align-items:end}
+input[type=time],input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:center;line-height:1.2}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:center;margin:0}
+.form .tm input{height:52px;padding:0 6px}
+.drow input[type=date]{width:auto;flex:1 1 9em}
+.acts input[type=date],.acts input[type=month]{width:auto;flex:0 1 11em}
 .ends{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .ends button{font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
 #rHay[aria-pressed=true]{background:var(--gd);color:#1b1300;border-color:var(--gd);font-weight:600}
@@ -305,9 +310,10 @@ tfoot td{font-weight:600;border-top:1px solid rgba(46,230,255,.5);color:var(--cy
  <div class="box">
   <p class="mute" style="font-size:14px;margin-top:0" data-t="bk_p"></p>
   <div class="acts" style="margin-top:0"><button class="pri" id="bkDl" data-t="bk_dl"></button><button id="bkCopy" data-t="bk_copy"></button>
-   <label class="chip" style="display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px"><span data-t="bk_rest"></span><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden></label></div>
+   <label class="chip" style="display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px"><span data-t="bk_rest"></span><input type="file" id="bkFile" hidden></label></div>
   <textarea id="bkPaste" rows="2" data-tp="bk_paste" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:var(--ink);padding:10px;font:13px/1.4 ui-monospace,monospace"></textarea>
   <div id="bkMsg" style="font-size:14px;margin-top:8px;min-height:1.4em"></div>
+  <button id="bkGo" class="pri" hidden data-t="bk_go" style="margin-top:8px"></button>
  </div>
  <p class="mute" style="font-size:14px" id="where"></p>
 </div></section>
@@ -837,25 +843,27 @@ $('bkDl').onclick=async()=>{
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(bkText());bkMsg(t('bk_copied'),'pos')}catch(e){$('bkPaste').value=bkText();$('bkPaste').select();bkMsg(t('copy_fail'))}};
 let bkPend=null,bkArm=0;
 function bkParse(txt){
-  try{const o=JSON.parse(txt);if(!o||o.app!=='ponto-salario'||typeof o.docs!=='object')throw 0;
+  try{txt=String(txt||'').replace(/^\uFEFF/,'').replace(/[\u200B-\u200D\u2060]/g,'');const a=txt.indexOf('{'),b=txt.lastIndexOf('}');if(a<0||b<a)throw 0;txt=txt.slice(a,b+1).replace(/[\u201C\u201D]/g,'"');const o=JSON.parse(txt);if(!o||o.app!=='ponto-salario'||typeof o.docs!=='object')throw 0;
     const docs={};for(const[id,v]of Object.entries(o.docs)){if(!/^[\w~-]{1,80}$/.test(id)||!v||typeof v!=='object'||!['day','month','settings','meta'].includes(v.kind))continue;docs[id]=v}
     return docs}catch(e){return null}
 }
-function bkStage(txt){
-  const docs=bkParse(txt);if(!docs){bkMsg(t('bk_err'),'neg');bkPend=null;return}
-  bkPend=docs;bkArm=Date.now();
+function bkStage(txt,file){
+  const docs=bkParse(txt);
+  if(!docs){bkPend=null;$('bkGo').hidden=true;bkMsg(file?t('bk_err2',file.name,file.size):t('bk_err'),'neg');return}
+  bkPend=docs;
   const nE=(docs.meta?.emps||[{}]).length,nD=Object.values(docs).filter(v=>v.kind==='day').length;
-  bkMsg(t('bk_conf',nE,nD));
+  bkMsg(t('bk_conf2',nE,nD));$('bkGo').hidden=false;
 }
 async function bkApply(){
-  const docs=bkPend;bkPend=null;let n=0;
+  if(!bkPend)return;const docs=bkPend;bkPend=null;$('bkGo').hidden=true;let n=0;
   for(const[id,v]of Object.entries(docs)){try{await store.save(id,v);n++}catch(e){}}
   if(store.kind==='local'){const K=LS+'ponto-salario-v1';let all={};try{all=JSON.parse(localStorage.getItem(K))||{}}catch(e){}apply(Object.values(all))}
   rK=null;fillEmpSel();applyI18n();render();bkMsg(t('bk_ok',n),'pos');$('bkPaste').value='';
 }
-$('bkFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(bkStage);e.target.value='';e.target.blur()};
+$('bkFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>bkStage(rd.result,f);rd.onerror=()=>bkMsg(t('bk_err2',f.name,f.size),'neg');rd.readAsText(f);e.target.value='';e.target.blur()};
+$('bkGo').onclick=bkApply;
 $('bkPaste').addEventListener('input',e=>{const v=e.target.value.trim();if(v.startsWith('{'))bkStage(v)});
-$('bkFile').parentElement.addEventListener('click',e=>{if(bkPend&&Date.now()-bkArm<20000){e.preventDefault();bkApply()}});
+
 
 /* ---------- exportar ---------- */
 function csv(){
