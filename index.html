@@ -270,6 +270,12 @@ tfoot td{font-weight:600;border-top:1px solid rgba(46,230,255,.5);color:var(--cy
  </div>
  <h3 data-t="s_sal"></h3>
  <div class="fg" id="fSal"></div>
+ <div class="box" id="escBox" style="margin-top:14px">
+  <h3 style="margin-top:0" data-t="esc_h"></h3>
+  <p class="mute" style="font-size:14px;margin-top:0" data-t="esc_p"></p>
+  <div class="scroll"><table><thead><tr><th data-t="esc_from"></th><th data-t="esc_h"></th><th></th></tr></thead><tbody id="escBody"></tbody></table></div>
+  <div class="acts"><input type="date" id="escDesde" aria-label="Data"><select id="escTipo" aria-label="Escala"></select><button id="escAdd" data-t="esc_add"></button></div>
+ </div>
  <h3 data-t="s_ben"></h3>
  <div class="box" style="margin-bottom:14px;border-color:rgba(46,230,255,.45)">
   <h3 style="margin-top:0" data-t="cal_h"></h3>
@@ -329,7 +335,7 @@ tfoot td{font-weight:600;border-top:1px solid rgba(46,230,255,.5);color:var(--cy
  <div class="acts"><button class="pri" id="eSave" data-t="save"></button><button id="eCancel" data-t="cancel"></button><button class="del" id="eDel" data-t="e_clear"></button></div>
 </div></div>
 
-<script>window.PONTO_CLEAN=true</script>
+<script>window.PONTO_CLEAN=true;window.PONTO_SITE=true</script>
 <script src="i18n.js"></script>
 <script src="calc.js"></script>
 <script>
@@ -355,8 +361,8 @@ const clean=o=>JSON.parse(JSON.stringify(o));
 const addMin=(s,m)=>{const x=((C.toMin(s)+m)%1440+1440)%1440;return pad(Math.floor(x/60))+':'+pad(x%60)};
 
 /* ---------- empresas e dados ---------- */
-const CLEAN=!!window.PONTO_CLEAN,LS=CLEAN?'limpo-':'';
-let EMPS=[{id:'c1',nome:CLEAN?t('emp_first'):'NGK'}],cur=(()=>{try{return localStorage.getItem((window.PONTO_CLEAN?'limpo-':'')+'ponto-emp')}catch(e){}})()||'c1';
+const CLEAN=!!window.PONTO_CLEAN,LS=window.PONTO_SITE?('site'+location.pathname.replace(/[^\w]/g,'_')+'-'):CLEAN?'limpo-':'';
+let EMPS=[{id:'c1',nome:CLEAN?t('emp_first'):'NGK'}],cur=(()=>{try{return localStorage.getItem((window.PONTO_SITE?('site'+location.pathname.replace(/[^\w]/g,'_')+'-'):window.PONTO_CLEAN?'limpo-':'')+'ponto-emp')}catch(e){}})()||'c1';
 let DD={},MM={},SS={},S={...C.DEF},D={},M={},calc=C.make(S,D,M),store=null,loaded=false;
 let vm=todayK().slice(0,7),vy=new Date().getFullYear();
 const pre=e=>e==='c1'?'':e+'~';
@@ -395,6 +401,7 @@ async function cloud(){
 function local(){
   const K=LS+'ponto-salario-v1';let all={};
   try{all=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  try{if(window.PONTO_SITE&&!localStorage.getItem(K)&&/salaryreport/i.test(location.pathname)){const old=localStorage.getItem('limpo-ponto-salario-v1');if(old){localStorage.setItem(K,old);all=JSON.parse(old)||{}}}}catch(e){}
   apply(Object.values(all));
   const put=()=>{try{localStorage.setItem(K,JSON.stringify(all))}catch(e){}};
   return{kind:'local',save:async(id,o)=>{all[id]=clean(o);put()},del:async id=>{delete all[id];put()}};
@@ -597,7 +604,7 @@ function renderMes(){
   $('sTot').textContent=hm(o.tot);$('sExt').textContent=hm(o.extra);$('sBru').textContent=yen(o.brutoT);$('sLiq').textContent=yen(o.liq);
   $('days').innerHTML=o.days.map(r=>{
     const dt=C.parseKey(r.k),wd=dt.getDay(),x=r.turno;
-    const hrs=r.yuk?esc(t('yuk_paid',S.yukyuH)):r.ini?`<b>${esc(r.ini)}–${esc(r.fim||'…')}</b> · ${t('int_s')} ${r.ini&&r.fim?r.int:'–'} · <b>${hm(r.total)}</b>${r.extra?` <span class="pos">+${hm(r.extra)}</span>`:''}${r.noite?` · ${t('night_s')} ${hm(r.noite)}`:''}${D[r.k]?.hayade?` · <b style="color:var(--gd)">${esc(t('hay_tag'))}</b>`:''}`:'';
+    const hrs=r.yuk?esc(t('yuk_paid',S.yukyuH)):r.ini?`<b>${esc(r.ini)}–${esc(r.fim||'…')}</b> · ${t('int_s')} ${r.ini&&r.fim?r.int:'–'} · <b>${hm(r.total)}</b>${r.extra?` <span class="pos">+${hm(r.extra)}</span>`:''}${r.noite?` · ${t('night_s')} ${hm(r.noite)}`:''}${D[r.k]?.hayade?` · <b style="color:var(--gd)">${esc(t('hay_tag'))}</b>`:''}${r.fds?` · <b style="color:var(--pk)">${esc(t('esc_tag',r.fds))}</b>`:''}`:'';
     return `<li><button data-k="${r.k}" class="${wd%6===0?'wk':''}"><span class="dn">${dt.getDate()}<small>${esc(wdS(dt))}</small>${C.holiday(r.k)?`<small class="hol">${esc(C.holiday(r.k))}</small>`:''}</span><span class="tg ${esc(x)}">${esc(tn(x))}</span>
       <span class="hr">${hrs}${r.obs?`<br>${esc(r.obs)}`:''}${r.cedo?` <span class="neg">· ${esc(t('early'))}</span>`:''}${r.open&&r.k!==k?` <span class="neg">· ${esc(t('nofim'))}</span>`:''}</span>
       <span class="am num">${r.pay?yen(r.pay):''}</span></button></li>`}).join('');
@@ -615,7 +622,7 @@ function renderMes(){
       :line(`<span class="mute">${t('d_none')}</span>`,''))+
       line(`${t('d_koyo')}<small>${S.temKoyo!==false?t('d_koyo_s',S.rKoyo):t('off')}</small>`,yen(o.koyo)+pctL(o.koyo,o))+
       line(t('d_base'),yen(o.baseIR))+
-      inLine(t('d_ir'),'fIr',mm.ir??'',String(o.irAuto),o.irManual?t('d_ir_calc',yen(o.irAuto)):(S.principal===false?t('d_ir_sec'):t('d_ir_s',S.dep)),pctL(o.ir,o))+
+      inLine(t('d_ir'),'fIr',mm.ir??'',String(o.irAuto),o.irManual?t('d_ir_calc',yen(o.irAuto)):(S.principal===false?t('d_ir_sec'):t('d_ir_s',S.dep,o.irAno)),pctL(o.ir,o))+
       inLine(t('d_jumin'),'fJumin',mm.jumin??'',String(o.juminAuto),o.juminManual?t('d_jm_would',yen(o.juminAuto)):(o.juminAuto?t('d_jm_auto'):t('d_jm_none')),pctL(o.jumin,o))+
       inLine(t('d_outros'),'fOutros',mm.outros??'','0',t('d_outros_s'))+inLine(t('d_adiant'),'fAdiant',mm.adiant??'','0')+line(t('d_total'),yen(o.desc)+pctL(o.desc,o),'big')+`<p class="mute" style="font-size:13px;margin:10px 0 0">${esc(t('d_rate_note'))}</p>`;
     for(const[id,f]of[['fBonus','bonus'],['fIr','ir'],['fJumin','jumin'],['fOutros','outros'],['fAdiant','adiant']])
@@ -682,6 +689,13 @@ function renderAjustes(){
   $('empName').value=curEmp()?.nome||'';$('logoPrev').innerHTML=logoHTML(curEmp(),64);$('logoRm').hidden=!curEmp()?.logo;$('empAru').checked=!!S.arubaito;
   $('empYk').innerHTML=[['normal',t('yk_normal')],...['4','3','2','1'].map(n=>[n,t('yk_n',n)]),['off',t('yk_off')]].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');$('empYk').value=S.yukyuTipo||'normal';$('empDel').hidden=EMPS.length<2;
   drawCal();
+  $('escBox').hidden=!!S.arubaito;
+  const escOpts=['5x2','4x2','nenhum'];
+  $('escTipo').innerHTML=escOpts.map(x=>`<option value="${x}">${esc(t('esc_'+x))}</option>`).join('');
+  const escL=[{desde:'',tipo:S.escala||'5x2'},...(S.escalas||[]).slice().sort((a,b)=>a.desde<b.desde?-1:1)];
+  $('escBody').innerHTML=escL.map((e,i)=>`<tr><td>${e.desde?esc(fd(C.parseKey(e.desde))):'—'}</td><td style="white-space:normal;text-align:start">${esc(t('esc_'+e.tipo))}</td><td>${i?`<button data-esc="${esc(e.desde)}" style="min-height:36px">${esc(t('remove'))}</button>`:''}</td></tr>`).join('');
+  document.querySelectorAll('[data-esc]').forEach(b=>b.onclick=()=>{S.escalas=(S.escalas||[]).filter(e=>e.desde!==b.dataset.esc);saveSettings()});
+  if(!$('escDesde').value)$('escDesde').value=todayK();$('escTipo').value=calc.escalaFor(todayK());
   $('fSal').innerHTML=FS.map(field).join('');$('fDesc').innerHTML=FD.map(field).join('');
   const fx=(S.faixas||[]).slice().sort((a,b)=>a.desde<b.desde?-1:1);
   $('fxBody').innerHTML=fx.map(f=>`<tr><td>${esc(ymLabel(f.desde))}</td><td>${yen(f.v)}</td><td><button data-fx="${esc(f.desde)}" style="min-height:36px">${esc(t('remove'))}</button></td></tr>`).join('');
@@ -712,6 +726,7 @@ function renderTeiji(){
   const ap=$('tjApply');if(ap)ap.onclick=()=>{S.faixas=[...(S.faixas||[]).filter(f=>f.desde!==`${Y}-09`),{desde:`${Y}-09`,v:novo}];saveSettings()};
 }
 $('tjY').oninput=renderTeiji;
+$('escAdd').onclick=()=>{const d=$('escDesde').value,tp=$('escTipo').value;if(!d)return;S.escalas=[...(S.escalas||[]).filter(e=>e.desde!==d),{desde:d,tipo:tp}];saveSettings()};
 $('tjAuto').onchange=e=>{S.autoTeiji=e.target.checked;e.target.blur();saveSettings();renderAjustes()};
 function tjAlertHTML(){
   if(S.temShakai===false||!loaded)return '';

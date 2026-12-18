@@ -1,21 +1,22 @@
 PONTO E SALÁRIO — versão para site próprio
 ==========================================
 
-Arquivos (envie TODOS para o site, na mesma pasta):
+Arquivos (envie TODOS, soltos, na raiz do repositório):
   index.html, calc.js, i18n.js, manifest.json, sw.js,
   icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
 
-Como publicar grátis no GitHub Pages:
- 1. Crie uma conta em https://github.com
- 2. Clique em "+" > "New repository". Nome: ponto. Marque "Public". Clique em "Create repository".
- 3. Clique em "uploading an existing file", arraste os 9 arquivos (descompactados) e clique em "Commit changes".
- 4. Vá em Settings > Pages. Em "Branch" escolha "main" e "/ (root)" e clique em "Save".
- 5. Espere 1–2 minutos. O link será: https://SEU-USUARIO.github.io/ponto/
+Os mesmos arquivos servem para qualquer link. Cada repositório (link) guarda
+os seus próprios dados no aparelho, separados dos outros.
 
-No iPhone: abra o link no Safari > Compartilhar > "Adicionar à Tela de Início".
-Use sempre pelo ícone (os dados do ícone e do Safari ficam separados).
+Atualizar um site que já existe:
+  No repositório > Add file > Upload files > arraste os 9 arquivos > Commit changes.
+  (substitui os antigos; os dados de quem usa não são apagados)
 
-Os dados ficam só no aparelho. Faça backup de vez em quando em Ajustes > Backup completo.
+Criar um link novo (ex.: versão limpa para compartilhar):
+  1. "+" > New repository > nome (ex.: ponto) > Public > Create repository
+  2. "uploading an existing file" > arraste os 9 arquivos > Commit changes
+  3. Settings > Pages > Branch: main, / (root) > Save
+  4. Link: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
 
-Para atualizar o app: envie os arquivos novos no mesmo repositório (Add file > Upload files),
-substituindo os antigos. Os dados de quem já usa não são apagados.
+NUNCA envie o arquivo de backup (meu-backup-ponto.json) para o GitHub:
+ele tem os seus dados de salário e o repositório é público.

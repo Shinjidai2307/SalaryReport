@@ -1,6 +1,7 @@
 /* Textos do app em 5 idiomas. {0}, {1}… são trocados pelos valores. */
 window.I18N = {
 pt: {
+ esc_h:'Escala de trabalho', esc_p:'Define quando o sábado e o domingo ganham adicional. O dia conta pela data em que o turno começa.', esc_5x2:'5x2 · adicional só no 6º dia seguido (sábado %) e 7º em diante (domingo %)', esc_4x2:'4x2 · adicional em todo sábado e domingo, dia e noite', esc_nenhum:'Sem adicional de fim de semana', esc_from:'A partir de', esc_add:'Mudar escala', esc_tag:'+{0}% FDS',
  pay_next:'Próximo pagamento', pay_left:'faltam {0} dias', pay_today:'é hoje!', pay_ref:'Salário de {0}', pay_on:'Pagamento em {0}', th_pay:'Pago em', f_payDia:'Dia do pagamento (mês seguinte)', bk_h:'Backup completo', bk_p:'Guarda todas as empresas, todos os dias registrados, meses e ajustes num arquivo. Faça de vez em quando e guarde no iCloud, Google Drive ou e-mail.', bk_dl:'Baixar backup', bk_copy:'Copiar backup', bk_rest:'Restaurar backup', bk_conf:'Backup com {0} empresa(s) e {1} dia(s) registrados. Toque de novo em Restaurar para confirmar. Dias com a mesma data serão substituídos.', bk_ok:'✓ Backup restaurado: {0} itens.', bk_err:'Este arquivo não é um backup válido do app.', bk_copied:'Backup copiado. Cole num e-mail ou nas Notas para guardar.', bk_paste:'ou cole o texto do backup aqui',
  logo:'Logo', logo_up:'Escolher imagem do logo', logo_rm:'Usar iniciais', logo_p:'Sem imagem, o app cria um ícone com as iniciais da empresa.',
  jal_h:'Juminzei: cadastre o valor anual', jal_p:'Por volta de maio a empresa entrega o aviso do imposto residencial (特別徴収税額決定通知書). Cadastre o valor anual para {0}/{1} e o app divide em 12 parcelas de junho a maio.', jal_add:'Cadastrar agora', jal_none:'Não tenho Juminzei este ano', jal_ok:'✓ Juminzei de {0} cadastrado: {1} por ano.',
@@ -27,7 +28,7 @@ pt: {
  fech:'Fechamento salarial', desc:'Descontos', freq:'Frequência',
  l_norm:'Horas normais (+)', l_ext:'Horas extras (+)', l_adic:'Adic. noturno / FDS / Yukyu (+)', l_bruto:'Salário bruto', l_ref:'Ajuda refeição (+)', l_days:'{0} dias × {1}', l_transp:'Auxílio transporte (+)', l_bonus:'Prêmios / bônus (+)', l_bruT:'Total bruto c/ transporte', l_desc:'Descontos (−)', l_liq:'Salário líquido',
  d_faixa:'Faixa Shakai Hoken', d_kenko:'Seguro saúde', d_kodomo:'Apoio infantil', d_kaigo:'Seguro cuidados 40+', d_nenkin:'Pensão', d_koyo:'Seguro-desemprego', d_koyo_s:'{0}% sobre bruto c/ transporte', off:'desligado', d_none:'sem Shakai Hoken nesta empresa',
- d_base:'Base do imposto de renda', d_ir:'Imposto de renda', d_ir_s:'Tabela 2026 甲, {0} dep. · edite se o holerite for diferente', d_ir_calc:'calculado seria {0}', d_ir_sec:'emprego secundário · digite o valor do holerite',
+ d_base:'Base do imposto de renda', d_ir:'Imposto de renda', d_ir_s:'Tabela {1} 甲, {0} dep. · edite se o holerite for diferente', d_ir_calc:'calculado seria {0}', d_ir_sec:'emprego secundário · digite o valor do holerite',
  d_jumin:'Imposto residencial', d_jm_auto:'Juminzei · parcela automática', d_jm_none:'Juminzei · cadastre o valor anual em Ajustes', d_jm_would:'pelo valor anual seria {0}',
  d_outros:'Outros descontos', d_outros_s:'refeitório, alojamento…', d_adiant:'Adiantamentos', d_total:'Total de descontos',
  q_work:'Dias trabalhados', q_folga:'Dias de folga / feriado', q_yuk:'Yukyu usado', q_days:'{0} dias', q_pagos:'Dias pagos (trab. + Yukyu)', q_cedo:'Saídas mais cedo (< {0})', q_hours:'Horas trabalhadas', q_ext:'Horas extras', q_night:'Horas noturnas',
@@ -42,7 +43,7 @@ pt: {
  u_y:'ano', u_ys:'anos', u_m:'mês', u_ms:'meses', u_d:'dia', u_ds:'dias', and:'e', tot_days:'({0} dias)',
  aj:'Ajustes', emp_h:'Empresa', emp_name:'Nome da empresa', emp_add:'+ Nova empresa', emp_del:'Excluir esta empresa e todos os dados dela', emp_del2:'Toque de novo para confirmar a exclusão', emp_new:'Empresa {0}', lang:'Idioma',
  s_sal:'Salário e jornada', s_ben:'Benefícios e descontos', s_save:'Salvar ajustes', s_saved:'Ajustes salvos.', s_fail:'Não foi possível salvar.',
- f_iniDia:'Início do turno dia', f_iniNoite:'Início do turno noite', f_base:'Hora base (¥)', f_pExtra:'Adicional hora extra (%)', f_pNoite:'Adicional noturno 22h–5h (%)', f_pSab:'Adicional sábado (%)', f_pDom:'Adicional domingo (%)', f_jornada:'Jornada padrão (h)', f_yukyuH:'Horas pagas por dia de Yukyu', f_intCurto:'Intervalo padrão (min)', f_intExtra:'Intervalo com hora extra (min)', f_admissao:'Data de admissão',
+ f_iniDia:'Início do turno dia', f_iniNoite:'Início do turno noite', f_base:'Hora base (¥)', f_pExtra:'Adicional hora extra (%)', f_pNoite:'Adicional noturno 22h–5h (%)', f_pSab:'Adicional sábado / 6º dia seguido (%)', f_pDom:'Adicional domingo / 7º dia seguido (%)', f_jornada:'Jornada padrão (h)', f_yukyuH:'Horas pagas por dia de Yukyu', f_intCurto:'Intervalo padrão (min)', f_intExtra:'Intervalo com hora extra (min)', f_admissao:'Data de admissão',
  f_refeicao:'Ajuda refeição por dia de 8h+ (¥)', f_transp:'Auxílio transporte por dia pago (¥)', f_rKenko:'Seguro saúde – Kenko (%)', f_rKodomo:'Apoio infantil – Kodomo (%)', f_rKaigo:'Seguro cuidados – Kaigo (%)', f_rNenkin:'Pensão – Kosei Nenkin (%)', f_rKoyo:'Seguro-desemprego – Koyo (%)', f_dep:'Dependentes para o imposto',
  f_kaigo:'Tenho 40 a 64 anos (paga Kaigo)', f_principal:'Emprego principal (imposto pela tabela 甲)', f_temShakai:'Tem Shakai Hoken nesta empresa', f_temKoyo:'Tem Koyo Hoken nesta empresa',
  fx_h:'Faixa do Shakai Hoken (標準報酬月額)', fx_from:'Vale a partir de', fx_band:'Faixa', fx_add:'Adicionar faixa', remove:'Remover',
@@ -55,6 +56,7 @@ pt: {
  c_head:'Data;Dia;Turno;Início;Fim;Intervalo;Total;Normais;Extras;Noturnas;Salário diário;Observações'
 },
 en: {
+ esc_h:'Work schedule', esc_p:'Sets when Saturday and Sunday get a premium. A day counts by the date the shift starts.', esc_5x2:'5x2 · premium only on the 6th day in a row (Saturday %) and 7th on (Sunday %)', esc_4x2:'4x2 · premium on every Saturday and Sunday, day and night', esc_nenhum:'No weekend premium', esc_from:'From', esc_add:'Change schedule', esc_tag:'+{0}% weekend',
  pay_next:'Next payday', pay_left:'{0} days to go', pay_today:'is today!', pay_ref:'Pay for {0}', pay_on:'Paid on {0}', th_pay:'Paid on', f_payDia:'Payday (following month)', bk_h:'Full backup', bk_p:'Saves every company, every logged day, month and setting in one file. Do it now and then and keep it in iCloud, Google Drive or email.', bk_dl:'Download backup', bk_copy:'Copy backup', bk_rest:'Restore backup', bk_conf:'Backup with {0} company(ies) and {1} logged day(s). Tap Restore again to confirm. Days with the same date will be replaced.', bk_ok:'✓ Backup restored: {0} items.', bk_err:'This file is not a valid backup of this app.', bk_copied:'Backup copied. Paste it into an email or Notes to keep it.', bk_paste:'or paste the backup text here',
  logo:'Logo', logo_up:'Choose logo image', logo_rm:'Use initials', logo_p:'Without an image, the app makes an icon from the company initials.',
  jal_h:'Juminzei: enter the yearly amount', jal_p:'Around May your company hands out the resident tax notice (特別徴収税額決定通知書). Enter the yearly amount for {0}/{1} and the app splits it into 12 installments from June to May.', jal_add:'Enter now', jal_none:'No Juminzei this year', jal_ok:'✓ Juminzei {0} saved: {1} per year.',
@@ -81,7 +83,7 @@ en: {
  fech:'Payslip', desc:'Deductions', freq:'Attendance',
  l_norm:'Regular hours (+)', l_ext:'Overtime (+)', l_adic:'Night / weekend / Yukyu (+)', l_bruto:'Gross pay', l_ref:'Meal allowance (+)', l_days:'{0} days × {1}', l_transp:'Commute allowance (+)', l_bonus:'Bonus (+)', l_bruT:'Gross incl. commute', l_desc:'Deductions (−)', l_liq:'Net pay',
  d_faixa:'Shakai Hoken bracket', d_kenko:'Health insurance', d_kodomo:'Child support levy', d_kaigo:'Long-term care 40+', d_nenkin:'Pension', d_koyo:'Employment insurance', d_koyo_s:'{0}% of gross incl. commute', off:'off', d_none:'no Shakai Hoken at this company',
- d_base:'Income tax base', d_ir:'Income tax', d_ir_s:'2026 table 甲, {0} dep. · edit if your payslip differs', d_ir_calc:'calculated would be {0}', d_ir_sec:'secondary job · enter the payslip amount',
+ d_base:'Income tax base', d_ir:'Income tax', d_ir_s:'{1} table 甲, {0} dep. · edit if your payslip differs', d_ir_calc:'calculated would be {0}', d_ir_sec:'secondary job · enter the payslip amount',
  d_jumin:'Resident tax', d_jm_auto:'Juminzei · automatic installment', d_jm_none:'Juminzei · add the yearly amount in Settings', d_jm_would:'from yearly amount: {0}',
  d_outros:'Other deductions', d_outros_s:'canteen, dorm…', d_adiant:'Advances', d_total:'Total deductions',
  q_work:'Days worked', q_folga:'Days off / holidays', q_yuk:'Yukyu used', q_days:'{0} days', q_pagos:'Paid days (work + Yukyu)', q_cedo:'Early leaves (< {0})', q_hours:'Hours worked', q_ext:'Overtime', q_night:'Night hours',
@@ -96,7 +98,7 @@ en: {
  u_y:'year', u_ys:'years', u_m:'month', u_ms:'months', u_d:'day', u_ds:'days', and:'and', tot_days:'({0} days)',
  aj:'Settings', emp_h:'Company', emp_name:'Company name', emp_add:'+ New company', emp_del:'Delete this company and all its data', emp_del2:'Tap again to confirm deletion', emp_new:'Company {0}', lang:'Language',
  s_sal:'Pay and schedule', s_ben:'Allowances and deductions', s_save:'Save settings', s_saved:'Settings saved.', s_fail:'Could not save.',
- f_iniDia:'Day shift start', f_iniNoite:'Night shift start', f_base:'Hourly rate (¥)', f_pExtra:'Overtime premium (%)', f_pNoite:'Night premium 22–5h (%)', f_pSab:'Saturday premium (%)', f_pDom:'Sunday premium (%)', f_jornada:'Standard day (h)', f_yukyuH:'Paid hours per Yukyu day', f_intCurto:'Standard break (min)', f_intExtra:'Break with overtime (min)', f_admissao:'Start date',
+ f_iniDia:'Day shift start', f_iniNoite:'Night shift start', f_base:'Hourly rate (¥)', f_pExtra:'Overtime premium (%)', f_pNoite:'Night premium 22–5h (%)', f_pSab:'Saturday / 6th day in a row premium (%)', f_pDom:'Sunday / 7th day in a row premium (%)', f_jornada:'Standard day (h)', f_yukyuH:'Paid hours per Yukyu day', f_intCurto:'Standard break (min)', f_intExtra:'Break with overtime (min)', f_admissao:'Start date',
  f_refeicao:'Meal allowance per 8h+ day (¥)', f_transp:'Commute allowance per paid day (¥)', f_rKenko:'Health – Kenko (%)', f_rKodomo:'Child levy – Kodomo (%)', f_rKaigo:'Care – Kaigo (%)', f_rNenkin:'Pension – Kosei Nenkin (%)', f_rKoyo:'Employment – Koyo (%)', f_dep:'Tax dependents',
  f_kaigo:'I am 40–64 (pay Kaigo)', f_principal:'Main job (tax table 甲)', f_temShakai:'Shakai Hoken at this company', f_temKoyo:'Koyo Hoken at this company',
  fx_h:'Shakai Hoken bracket (標準報酬月額)', fx_from:'Valid from', fx_band:'Bracket', fx_add:'Add bracket', remove:'Remove',
@@ -109,6 +111,7 @@ en: {
  c_head:'Date;Day;Shift;Start;End;Break;Total;Regular;Overtime;Night;Daily pay;Notes'
 },
 vi: {
+ esc_h:'Lịch làm việc', esc_p:'Quy định khi nào thứ Bảy và Chủ nhật được phụ cấp. Ngày được tính theo ngày bắt đầu ca.', esc_5x2:'5x2 · chỉ phụ cấp ngày thứ 6 liên tiếp (% thứ Bảy) và từ ngày thứ 7 (% Chủ nhật)', esc_4x2:'4x2 · phụ cấp mọi thứ Bảy và Chủ nhật, cả ngày và đêm', esc_nenhum:'Không phụ cấp cuối tuần', esc_from:'Từ ngày', esc_add:'Đổi lịch', esc_tag:'+{0}% cuối tuần',
  pay_next:'Ngày lĩnh lương tới', pay_left:'còn {0} ngày', pay_today:'là hôm nay!', pay_ref:'Lương tháng {0}', pay_on:'Trả ngày {0}', th_pay:'Ngày trả', f_payDia:'Ngày trả lương (tháng sau)', bk_h:'Sao lưu toàn bộ', bk_p:'Lưu tất cả công ty, ngày đã ghi, tháng và cài đặt vào một tệp. Thỉnh thoảng hãy sao lưu và cất vào iCloud, Google Drive hoặc email.', bk_dl:'Tải bản sao lưu', bk_copy:'Sao chép bản sao lưu', bk_rest:'Khôi phục', bk_conf:'Bản sao lưu có {0} công ty và {1} ngày đã ghi. Bấm Khôi phục lần nữa để xác nhận. Ngày trùng sẽ bị thay thế.', bk_ok:'✓ Đã khôi phục: {0} mục.', bk_err:'Tệp này không phải bản sao lưu hợp lệ.', bk_copied:'Đã sao chép. Dán vào email hoặc Ghi chú để lưu.', bk_paste:'hoặc dán nội dung sao lưu vào đây',
  logo:'Logo', logo_up:'Chọn ảnh logo', logo_rm:'Dùng chữ viết tắt', logo_p:'Nếu không có ảnh, ứng dụng tạo biểu tượng từ chữ cái đầu của tên công ty.',
  jal_h:'Juminzei: nhập số tiền cả năm', jal_p:'Khoảng tháng 5 công ty phát thông báo thuế cư trú (特別徴収税額決定通知書). Nhập số tiền cả năm cho {0}/{1}, ứng dụng sẽ chia 12 kỳ từ tháng 6 đến tháng 5.', jal_add:'Nhập ngay', jal_none:'Năm nay không có Juminzei', jal_ok:'✓ Đã lưu Juminzei {0}: {1} mỗi năm.',
@@ -135,7 +138,7 @@ vi: {
  fech:'Bảng lương tháng', desc:'Khấu trừ', freq:'Chuyên cần',
  l_norm:'Giờ thường (+)', l_ext:'Tăng ca (+)', l_adic:'Phụ cấp đêm / cuối tuần / Yukyu (+)', l_bruto:'Lương gộp', l_ref:'Trợ cấp ăn (+)', l_days:'{0} ngày × {1}', l_transp:'Trợ cấp đi lại (+)', l_bonus:'Thưởng (+)', l_bruT:'Tổng kể cả đi lại', l_desc:'Khấu trừ (−)', l_liq:'Lương thực nhận',
  d_faixa:'Mức Shakai Hoken', d_kenko:'Bảo hiểm y tế', d_kodomo:'Hỗ trợ nuôi con', d_kaigo:'Bảo hiểm chăm sóc 40+', d_nenkin:'Lương hưu', d_koyo:'Bảo hiểm thất nghiệp', d_koyo_s:'{0}% trên tổng kể cả đi lại', off:'tắt', d_none:'công ty này không có Shakai Hoken',
- d_base:'Cơ sở tính thuế thu nhập', d_ir:'Thuế thu nhập', d_ir_s:'Bảng 2026 甲, {0} người phụ thuộc · sửa nếu phiếu lương khác', d_ir_calc:'tính ra sẽ là {0}', d_ir_sec:'việc phụ · nhập số trên phiếu lương',
+ d_base:'Cơ sở tính thuế thu nhập', d_ir:'Thuế thu nhập', d_ir_s:'Bảng {1} 甲, {0} người phụ thuộc · sửa nếu phiếu lương khác', d_ir_calc:'tính ra sẽ là {0}', d_ir_sec:'việc phụ · nhập số trên phiếu lương',
  d_jumin:'Thuế cư trú', d_jm_auto:'Juminzei · tự chia kỳ', d_jm_none:'Juminzei · nhập số tiền năm trong Cài đặt', d_jm_would:'theo số năm sẽ là {0}',
  d_outros:'Khấu trừ khác', d_outros_s:'nhà ăn, ký túc xá…', d_adiant:'Ứng trước', d_total:'Tổng khấu trừ',
  q_work:'Ngày làm việc', q_folga:'Ngày nghỉ / ngày lễ', q_yuk:'Yukyu đã dùng', q_days:'{0} ngày', q_pagos:'Ngày được trả (làm + Yukyu)', q_cedo:'Về sớm (< {0})', q_hours:'Giờ làm', q_ext:'Tăng ca', q_night:'Giờ đêm',
@@ -150,7 +153,7 @@ vi: {
  u_y:'năm', u_ys:'năm', u_m:'tháng', u_ms:'tháng', u_d:'ngày', u_ds:'ngày', and:'và', tot_days:'({0} ngày)',
  aj:'Cài đặt', emp_h:'Công ty', emp_name:'Tên công ty', emp_add:'+ Công ty mới', emp_del:'Xóa công ty này và toàn bộ dữ liệu', emp_del2:'Bấm lần nữa để xác nhận xóa', emp_new:'Công ty {0}', lang:'Ngôn ngữ',
  s_sal:'Lương và giờ làm', s_ben:'Phụ cấp và khấu trừ', s_save:'Lưu cài đặt', s_saved:'Đã lưu cài đặt.', s_fail:'Không lưu được.',
- f_iniDia:'Giờ vào ca ngày', f_iniNoite:'Giờ vào ca đêm', f_base:'Lương giờ (¥)', f_pExtra:'Phụ cấp tăng ca (%)', f_pNoite:'Phụ cấp đêm 22–5h (%)', f_pSab:'Phụ cấp thứ Bảy (%)', f_pDom:'Phụ cấp Chủ nhật (%)', f_jornada:'Giờ chuẩn mỗi ngày (h)', f_yukyuH:'Giờ trả cho mỗi ngày Yukyu', f_intCurto:'Nghỉ chuẩn (phút)', f_intExtra:'Nghỉ khi tăng ca (phút)', f_admissao:'Ngày vào công ty',
+ f_iniDia:'Giờ vào ca ngày', f_iniNoite:'Giờ vào ca đêm', f_base:'Lương giờ (¥)', f_pExtra:'Phụ cấp tăng ca (%)', f_pNoite:'Phụ cấp đêm 22–5h (%)', f_pSab:'Phụ cấp thứ Bảy / ngày thứ 6 liên tiếp (%)', f_pDom:'Phụ cấp Chủ nhật / ngày thứ 7 liên tiếp (%)', f_jornada:'Giờ chuẩn mỗi ngày (h)', f_yukyuH:'Giờ trả cho mỗi ngày Yukyu', f_intCurto:'Nghỉ chuẩn (phút)', f_intExtra:'Nghỉ khi tăng ca (phút)', f_admissao:'Ngày vào công ty',
  f_refeicao:'Trợ cấp ăn mỗi ngày 8h+ (¥)', f_transp:'Trợ cấp đi lại mỗi ngày (¥)', f_rKenko:'Y tế – Kenko (%)', f_rKodomo:'Nuôi con – Kodomo (%)', f_rKaigo:'Chăm sóc – Kaigo (%)', f_rNenkin:'Hưu trí – Kosei Nenkin (%)', f_rKoyo:'Thất nghiệp – Koyo (%)', f_dep:'Người phụ thuộc thuế',
  f_kaigo:'Tôi 40–64 tuổi (đóng Kaigo)', f_principal:'Việc chính (thuế bảng 甲)', f_temShakai:'Có Shakai Hoken ở công ty này', f_temKoyo:'Có Koyo Hoken ở công ty này',
  fx_h:'Mức Shakai Hoken (標準報酬月額)', fx_from:'Áp dụng từ', fx_band:'Mức', fx_add:'Thêm mức', remove:'Xóa',
@@ -163,6 +166,7 @@ vi: {
  c_head:'Ngày;Thứ;Ca;Bắt đầu;Kết thúc;Nghỉ;Tổng;Giờ thường;Tăng ca;Đêm;Lương ngày;Ghi chú'
 },
 ja: {
+ esc_h:'勤務シフト', esc_p:'土日に割増がつく条件を設定します。日付はシフト開始日で判定します。', esc_5x2:'5勤2休 · 連続6日目(土曜の%)と7日目以降(日曜の%)のみ割増', esc_4x2:'4勤2休 · 土日はすべて割増(日勤・夜勤とも)', esc_nenhum:'土日の割増なし', esc_from:'適用開始', esc_add:'シフトを変更', esc_tag:'休日割増 +{0}%',
  pay_next:'次の給料日', pay_left:'あと{0}日', pay_today:'今日です!', pay_ref:'{0}分の給与', pay_on:'支給日 {0}', th_pay:'支給日', f_payDia:'給料日(翌月)', bk_h:'全データのバックアップ', bk_p:'すべての会社・勤務記録・月・設定を1つのファイルに保存します。ときどき保存して、iCloud・Googleドライブ・メールなどに保管してください。', bk_dl:'バックアップをダウンロード', bk_copy:'バックアップをコピー', bk_rest:'バックアップから復元', bk_conf:'会社{0}社・記録{1}日分のバックアップです。もう一度「復元」を押すと実行します。同じ日付の記録は置き換わります。', bk_ok:'✓ 復元しました:{0}件', bk_err:'このアプリの正しいバックアップではありません。', bk_copied:'コピーしました。メールやメモに貼り付けて保管してください。', bk_paste:'またはバックアップの文字をここに貼り付け',
  logo:'ロゴ', logo_up:'ロゴ画像を選ぶ', logo_rm:'頭文字を使う', logo_p:'画像がない場合は、会社名の頭文字でアイコンを作ります。',
  jal_h:'住民税:年税額を登録', jal_p:'5月ごろ会社から住民税の通知書(特別徴収税額決定通知書)が渡されます。{0}/{1}年度の年税額を登録すると、6月〜翌5月の12回に分けます。', jal_add:'今すぐ登録', jal_none:'今年は住民税なし', jal_ok:'✓ {0}年度の住民税を登録しました:年 {1}',
@@ -189,7 +193,7 @@ ja: {
  fech:'給与明細', desc:'控除', freq:'勤怠',
  l_norm:'基本時間 (+)', l_ext:'残業 (+)', l_adic:'深夜・休日・有給 (+)', l_bruto:'総支給額', l_ref:'食事手当 (+)', l_days:'{0}日 × {1}', l_transp:'交通費 (+)', l_bonus:'賞与・手当 (+)', l_bruT:'交通費込み総支給', l_desc:'控除 (−)', l_liq:'差引支給額',
  d_faixa:'標準報酬月額', d_kenko:'健康保険', d_kodomo:'子ども・子育て支援金', d_kaigo:'介護保険 40歳以上', d_nenkin:'厚生年金', d_koyo:'雇用保険', d_koyo_s:'交通費込み総支給の{0}%', off:'なし', d_none:'この会社は社会保険なし',
- d_base:'所得税の課税対象額', d_ir:'所得税', d_ir_s:'2026年 月額表 甲欄、扶養{0}人 · 明細と違えば修正', d_ir_calc:'計算上は {0}', d_ir_sec:'副業 · 明細の金額を入力',
+ d_base:'所得税の課税対象額', d_ir:'所得税', d_ir_s:'{1}年 月額表 甲欄、扶養{0}人 · 明細と違えば修正', d_ir_calc:'計算上は {0}', d_ir_sec:'副業 · 明細の金額を入力',
  d_jumin:'住民税', d_jm_auto:'住民税 · 自動で月割', d_jm_none:'住民税 · 設定で年税額を登録', d_jm_would:'年税額からは {0}',
  d_outros:'その他控除', d_outros_s:'食堂・寮など', d_adiant:'前払い', d_total:'控除合計',
  q_work:'出勤日数', q_folga:'休日・祝日', q_yuk:'有給取得', q_days:'{0}日', q_pagos:'支給日数(出勤+有給)', q_cedo:'早退(< {0})', q_hours:'勤務時間', q_ext:'残業時間', q_night:'深夜時間',
@@ -204,7 +208,7 @@ ja: {
  u_y:'年', u_ys:'年', u_m:'か月', u_ms:'か月', u_d:'日', u_ds:'日', and:'', tot_days:'(計{0}日)',
  aj:'設定', emp_h:'会社', emp_name:'会社名', emp_add:'+ 会社を追加', emp_del:'この会社とすべてのデータを削除', emp_del2:'もう一度押すと削除します', emp_new:'会社{0}', lang:'言語',
  s_sal:'給与と勤務時間', s_ben:'手当と控除', s_save:'設定を保存', s_saved:'保存しました。', s_fail:'保存できませんでした。',
- f_iniDia:'日勤の開始', f_iniNoite:'夜勤の開始', f_base:'時給(¥)', f_pExtra:'残業割増(%)', f_pNoite:'深夜割増 22〜5時(%)', f_pSab:'土曜割増(%)', f_pDom:'日曜割増(%)', f_jornada:'所定労働時間(h)', f_yukyuH:'有給1日の支給時間', f_intCurto:'通常の休憩(分)', f_intExtra:'残業時の休憩(分)', f_admissao:'入社日',
+ f_iniDia:'日勤の開始', f_iniNoite:'夜勤の開始', f_base:'時給(¥)', f_pExtra:'残業割増(%)', f_pNoite:'深夜割増 22〜5時(%)', f_pSab:'土曜・連続6日目の割増(%)', f_pDom:'日曜・連続7日目の割増(%)', f_jornada:'所定労働時間(h)', f_yukyuH:'有給1日の支給時間', f_intCurto:'通常の休憩(分)', f_intExtra:'残業時の休憩(分)', f_admissao:'入社日',
  f_refeicao:'食事手当 8時間以上の日(¥)', f_transp:'交通費 1日(¥)', f_rKenko:'健康保険(%)', f_rKodomo:'子ども・子育て(%)', f_rKaigo:'介護保険(%)', f_rNenkin:'厚生年金(%)', f_rKoyo:'雇用保険(%)', f_dep:'扶養人数',
  f_kaigo:'40〜64歳(介護保険あり)', f_principal:'主たる勤務先(甲欄)', f_temShakai:'この会社で社会保険に加入', f_temKoyo:'この会社で雇用保険に加入',
  fx_h:'標準報酬月額', fx_from:'適用開始', fx_band:'等級', fx_add:'追加', remove:'削除',
@@ -217,6 +221,7 @@ ja: {
  c_head:'日付;曜日;勤務;開始;終了;休憩;合計;基本;残業;深夜;日給;メモ'
 },
 zh: {
+ esc_h:'排班制度', esc_p:'设置周六、周日何时有加成。按班次开始的日期计算。', esc_5x2:'做五休二 · 仅连续第6天(周六%)和第7天起(周日%)有加成', esc_4x2:'做四休二 · 所有周六周日都有加成(白班夜班)', esc_nenhum:'周末无加成', esc_from:'开始日期', esc_add:'更改排班', esc_tag:'周末 +{0}%',
  pay_next:'下次发薪', pay_left:'还有{0}天', pay_today:'就是今天!', pay_ref:'{0}的工资', pay_on:'发薪日 {0}', th_pay:'发薪日', f_payDia:'发薪日(次月)', bk_h:'完整备份', bk_p:'把所有公司、所有记录的日子、月份和设置存成一个文件。请不时备份,并保存到iCloud、Google云端硬盘或邮件中。', bk_dl:'下载备份', bk_copy:'复制备份', bk_rest:'恢复备份', bk_conf:'备份包含{0}家公司、{1}天记录。再按一次“恢复”确认。相同日期的记录将被替换。', bk_ok:'✓ 已恢复:{0}项。', bk_err:'此文件不是本应用的有效备份。', bk_copied:'已复制。请粘贴到邮件或备忘录中保存。', bk_paste:'或在此粘贴备份文本',
  logo:'标志', logo_up:'选择标志图片', logo_rm:'使用首字母', logo_p:'没有图片时,应用会用公司名称的首字母生成图标。',
  jal_h:'住民税:请登记年税额', jal_p:'约5月公司会发住民税通知书(特別徴収税額決定通知書)。登记{0}/{1}年度的年税额后,应用会分成6月到次年5月的12期。', jal_add:'立即登记', jal_none:'今年没有住民税', jal_ok:'✓ 已登记{0}年度住民税:每年 {1}',
@@ -243,7 +248,7 @@ zh: {
  fech:'工资单', desc:'扣除', freq:'出勤',
  l_norm:'正常工时 (+)', l_ext:'加班 (+)', l_adic:'夜班/周末/带薪假 (+)', l_bruto:'工资总额', l_ref:'餐补 (+)', l_days:'{0}天 × {1}', l_transp:'交通补贴 (+)', l_bonus:'奖金 (+)', l_bruT:'含交通费总收入', l_desc:'扣除 (−)', l_liq:'实发工资',
  d_faixa:'社保标准月额', d_kenko:'健康保险', d_kodomo:'育儿支援金', d_kaigo:'护理保险 40岁以上', d_nenkin:'厚生年金', d_koyo:'雇佣保险', d_koyo_s:'含交通费总收入的{0}%', off:'无', d_none:'本公司无社会保险',
- d_base:'所得税计税额', d_ir:'所得税', d_ir_s:'2026年月额表 甲栏,抚养{0}人 · 与工资单不同可修改', d_ir_calc:'计算值为 {0}', d_ir_sec:'副业 · 请输入工资单金额',
+ d_base:'所得税计税额', d_ir:'所得税', d_ir_s:'{1}年月额表 甲栏,抚养{0}人 · 与工资单不同可修改', d_ir_calc:'计算值为 {0}', d_ir_sec:'副业 · 请输入工资单金额',
  d_jumin:'住民税', d_jm_auto:'住民税 · 自动分期', d_jm_none:'住民税 · 请在设置中登记年税额', d_jm_would:'按年税额为 {0}',
  d_outros:'其他扣除', d_outros_s:'食堂、宿舍等', d_adiant:'预支', d_total:'扣除合计',
  q_work:'出勤天数', q_folga:'休息日/节假日', q_yuk:'已用带薪假', q_days:'{0}天', q_pagos:'计薪天数(出勤+带薪假)', q_cedo:'早退(< {0})', q_hours:'工作小时', q_ext:'加班小时', q_night:'夜间小时',
@@ -258,7 +263,7 @@ zh: {
  u_y:'年', u_ys:'年', u_m:'个月', u_ms:'个月', u_d:'天', u_ds:'天', and:'', tot_days:'(共{0}天)',
  aj:'设置', emp_h:'公司', emp_name:'公司名称', emp_add:'+ 新增公司', emp_del:'删除此公司及全部数据', emp_del2:'再按一次确认删除', emp_new:'公司{0}', lang:'语言',
  s_sal:'工资与工时', s_ben:'补贴与扣除', s_save:'保存设置', s_saved:'设置已保存。', s_fail:'无法保存。',
- f_iniDia:'白班开始', f_iniNoite:'夜班开始', f_base:'时薪(¥)', f_pExtra:'加班加成(%)', f_pNoite:'夜间加成 22–5点(%)', f_pSab:'周六加成(%)', f_pDom:'周日加成(%)', f_jornada:'标准工时(小时)', f_yukyuH:'带薪假每天计薪小时', f_intCurto:'标准休息(分钟)', f_intExtra:'加班时休息(分钟)', f_admissao:'入职日期',
+ f_iniDia:'白班开始', f_iniNoite:'夜班开始', f_base:'时薪(¥)', f_pExtra:'加班加成(%)', f_pNoite:'夜间加成 22–5点(%)', f_pSab:'周六/连续第6天加成(%)', f_pDom:'周日/连续第7天加成(%)', f_jornada:'标准工时(小时)', f_yukyuH:'带薪假每天计薪小时', f_intCurto:'标准休息(分钟)', f_intExtra:'加班时休息(分钟)', f_admissao:'入职日期',
  f_refeicao:'餐补 每天8小时以上(¥)', f_transp:'交通补贴 每计薪日(¥)', f_rKenko:'健康保险(%)', f_rKodomo:'育儿支援(%)', f_rKaigo:'护理保险(%)', f_rNenkin:'厚生年金(%)', f_rKoyo:'雇佣保险(%)', f_dep:'抚养人数',
  f_kaigo:'我40–64岁(缴护理保险)', f_principal:'主要工作(甲栏扣税)', f_temShakai:'本公司有社会保险', f_temKoyo:'本公司有雇佣保险',
  fx_h:'社保标准月额(標準報酬月額)', fx_from:'开始适用', fx_band:'等级', fx_add:'添加等级', remove:'删除',

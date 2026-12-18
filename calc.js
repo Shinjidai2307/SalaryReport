@@ -14,7 +14,7 @@
     jornada: 480, yukyuH: 8, intCurto: 50, intExtra: 60,
     transp: 135, refeicao: 120,
     rKenko: 4.965, rKodomo: 0.115, rKaigo: 0.81, rNenkin: 9.15, rKoyo: 0.5,
-    kaigo: true, dep: 0, payDia: 20, autoTeiji: true, arubaito: false, yukyuTipo: 'normal', principal: true, temShakai: true, temKoyo: true,
+    kaigo: true, dep: 0, payDia: 20, escala: '5x2', autoTeiji: true, arubaito: false, yukyuTipo: 'normal', principal: true, temShakai: true, temKoyo: true,
     admissao: '2026-11-03',
     faixas: [{ desde: '2026-11', v: 320000 }],
     jumin: []
@@ -25,28 +25,31 @@
   const faixaDe = media => FAIXAS.find(f => media < f[0])[1];
 
   /* Imposto retido na fonte — método oficial de cálculo eletrônico, tabela mensal coluna 甲, 2026 */
-  function gensen(A, dep) {
+  /* ano = ano do PAGAMENTO do salário. 2027+: 給与所得控除 mínimo 57.500 e 基礎控除 51.667 */
+  function gensen(A, dep, ano) {
     if (A <= 0) return 0;
+    const y27 = (ano || 2026) >= 2027;
     let k;
-    if (A <= 158333) k = 54167;
+    if (A <= (y27 ? 169444 : 158333)) k = y27 ? 57500 : 54167;
     else if (A <= 299999) k = Math.ceil(A * 0.3 + 6667);
     else if (A <= 549999) k = Math.ceil(A * 0.2 + 36667);
     else if (A <= 708330) k = Math.ceil(A * 0.1 + 91667);
     else k = 162500;
-    const B = A - k - 48334 - 31667 * (dep || 0);
+    const basic = A <= 2120833 ? (y27 ? 51667 : 48334) : A <= 2162499 ? 40000 : A <= 2204166 ? 26667 : A <= 2245833 ? 13334 : 0;
+    const B = A - k - basic - 31667 * (dep || 0);
     if (B <= 0) return 0;
     const t = [[162500, .05105, 0], [275000, .1021, 8296], [579166, .2042, 36374], [750000, .23483, 54113], [1500000, .33693, 130688], [3333333, .4084, 237893], [Infinity, .45945, 408061]].find(r => B <= r[0]);
     return Math.max(0, Math.round((B * t[1] - t[2]) / 10) * 10);
   }
   /* Tabela mensal (月額表) 2026: degraus de ¥1.000 / ¥2.000 / ¥3.000, valor do degrau = cálculo no ponto médio */
-  function gensenTabela(A, dep) {
+  function gensenTabela(A, dep, ano) {
     if (A < 88000) return 0;
-    if (A >= 740000) return gensen(A, dep);
+    if (A >= 740000) return gensen(A, dep, ano);
     let lo, w;
     if (A < 99000) { w = 1000; lo = 88000 + Math.floor((A - 88000) / w) * w; }
     else if (A < 221000) { w = 2000; lo = 99000 + Math.floor((A - 99000) / w) * w; }
     else { w = 3000; lo = 221000 + Math.floor((A - 221000) / w) * w; }
-    return gensen(lo + w / 2, dep);
+    return gensen(lo + w / 2, dep, ano);
   }
 
   /* Feriados nacionais do Japão (祝日), regras atuais */
@@ -119,6 +122,15 @@
       const p = Math.floor(+e.total / 12 / 100) * 100;
       return m === 6 ? +e.total - p * 11 : p;
     }
+    /* Escala por data: '5x2' (adicional só no 6º/7º dia seguido), '4x2' (todo sábado/domingo), 'nenhum' */
+    const escalaFor = k => {
+      const l = (S.escalas || []).slice().sort((a, b) => a.desde < b.desde ? -1 : 1);
+      let v = S.escala || '5x2';
+      for (const e of l) if (e.desde <= k) v = e.tipo;
+      return v;
+    };
+    const trabalhou = k => { const d = D[k]; return !!(d && d.ini && (d.turno === 'DIA' || d.turno === 'NOITE' || !d.turno)); };
+    const seguidos = k => { let n = 0; const d = parseKey(k); for (let i = 0; i < 14; i++) { if (!trabalhou(keyOf(d))) break; n++; d.setDate(d.getDate() - 1); } return n; };
     function day(k, nowHM) {
       const d = D[k] || {}, t = d.turno || '', b = S.base;
       const r = { k, turno: t, total: 0, normal: 0, extra: 0, noite: 0, fds: 0, pay: 0, int: 0, work: false, yuk: false, cedo: false, open: false, ini: d.ini || '', fim: d.fim || '', obs: d.obs || '' };
@@ -135,7 +147,12 @@
       for (let m = s; m < s + span; m++) { const x = m % 1440; if (x >= 1320 || x < 300) no++; }
       if (no > 0 && t === 'NOITE') no = Math.max(0, no - int);
       const wd = parseKey(k).getDay();
-      const fds = S.arubaito ? 0 : wd === 6 ? S.pSab : wd === 0 ? S.pDom : 0;
+      let fds = 0;
+      if (!S.arubaito) {
+        const esc = escalaFor(k);
+        if (esc === '4x2' || esc === 'sempre') fds = wd === 6 ? S.pSab : wd === 0 ? S.pDom : 0;
+        else if (esc === '5x2') { const n = seguidos(k); fds = n === 6 ? S.pSab : n >= 7 ? S.pDom : 0; }
+      }
       r.int = int; r.total = tot; r.normal = Math.min(tot, S.jornada); r.extra = tot - r.normal; r.noite = no; r.fds = fds;
       r.pay = b * r.normal / 60 + b * (1 + S.pExtra / 100) * r.extra / 60 + b * S.pNoite / 100 * no / 60 + b * fds / 100 * tot / 60;
       r.work = tot > 0; r.cedo = !S.arubaito && tot > 0 && tot < S.jornada;
@@ -169,7 +186,8 @@
       o.koyo = on && S.temKoyo !== false ? jr(o.brutoT * S.rKoyo / 100) : 0;
       o.shakai = o.kenko + o.kodomo + o.kaigo + o.nenkin;
       o.baseIR = Math.max(0, o.trib - o.shakai - o.koyo);
-      o.irAuto = S.principal === false ? 0 : gensenTabela(o.baseIR, S.dep);
+      o.irAno = payDate(ym, S.payDia).getFullYear();
+      o.irAuto = S.principal === false ? 0 : gensenTabela(o.baseIR, S.dep, o.irAno);
       o.irManual = mm.ir != null && mm.ir !== '';
       o.ir = o.irManual ? +mm.ir : o.irAuto;
       o.juminAuto = on ? juminFor(ym) : 0;
@@ -210,7 +228,7 @@
       return { ms, media, faixa: media ? faixaDe(media) : 0 };
     }
 
-    return { day, month, yukyu, teiji, faixaFor, faixaInfo, faixaManual, autoInt, juminFor };
+    return { day, month, yukyu, teiji, escalaFor, seguidos, faixaFor, faixaInfo, faixaManual, autoInt, juminFor };
   }
 
   g.Calc = { DEF, FAIXAS, faixaDe, gensen, gensenTabela, jpHolidays, holiday, isBiz, payDate, make, toMin, pad, keyOf, parseKey };
