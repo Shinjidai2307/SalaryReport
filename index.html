@@ -81,10 +81,15 @@ nav a[aria-current]{color:var(--cy);background:rgba(46,230,255,.1);box-shadow:in
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .seg button,.chip{min-height:42px;font-size:14px;font-weight:600;font-family:var(--disp);letter-spacing:.03em}
 .seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--cy);color:#03121c;border-color:var(--cy);box-shadow:0 0 18px -4px var(--cy)}
-.tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.2em;gap:8px;align-items:end}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.2em;gap:8px;align-items:start}
 input[type=time],input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:center;line-height:1.2}
 input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:center;margin:0}
-.form .tm input{height:52px;padding:0 6px}
+.form .tm input{padding:0 6px}
+/* iPhone: campos de data/hora sem aparência nativa ficam com o texto no topo; padding simétrico centraliza */
+input[type=time],input[type=date],input[type=month]{height:auto;min-height:0;padding-top:13px;padding-bottom:13px;line-height:22px}
+.form input[type=time],.form input[type=date]{font-size:18px;padding-top:14px;padding-bottom:14px;line-height:24px}
+input[type=number]{line-height:normal}
+.form .tm input[type=number]{height:54px;min-height:54px;text-align:center}
 .drow input[type=date]{width:auto;flex:1 1 9em}
 .acts input[type=date],.acts input[type=month]{width:auto;flex:0 1 11em}
 .ends{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
